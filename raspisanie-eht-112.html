@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Расписание учебной группы ЭБТ-112 — РУТ (МИИТ)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:"Segoe UI",Roboto,"Liberation Sans",Arial,sans-serif;color:#1f2937;background:#f4f6fb;font-size:15px;line-height:1.4}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+svg{display:block}
+
+/* Header */
+.hdr{position:sticky;top:0;z-index:20;background:#1c3d8c;height:64px;display:flex;align-items:center;padding-right:14px}
+.burger{width:44px;height:44px;margin-left:14px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;flex:none}
+.burger span{display:block;width:20px;height:2px;background:#fff;border-radius:1px}
+.logo{display:flex;align-items:center;gap:10px;margin-left:6px;color:#fff;text-decoration:none}
+.logo-badge{width:44px;height:44px;background:#fff;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.logo-badge svg{width:34px;height:34px}
+.logo-text{font-weight:800;text-transform:uppercase;font-size:13.5px;line-height:1.05;letter-spacing:.2px}
+
+/* Layout */
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 40px}
+.crumbs{font-size:13px;color:#6b7280;margin-top:4px}
+.crumbs a{text-decoration:none;color:#6b7280}
+h1{font-size:22px;font-weight:700;color:#1c3d8c;margin:6px 0 14px;line-height:1.2}
+
+/* Period switch */
+.periods{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.period{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;color:#6b7280;font-size:14px;background:#fff;border:1px solid #e5e7eb;text-align:left;width:100%}
+.period b{font-weight:600}
+.period.active{color:#1c3d8c;border-color:#c7d3ef}
+.period.active::before{content:"";width:4px;height:22px;background:#1c3d8c;border-radius:2px;flex:none}
+.period:not(.active)::before{content:"";width:4px;height:22px;flex:none}
+
+.info{background:#e8f0fc;border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}
+.info h2{font-size:16px;color:#1c3d8c;font-weight:700}
+.info p{font-size:13px;color:#4b5563;margin-top:2px}
+.info .pdf{flex:none;width:40px;height:40px;border-radius:10px;border:1.5px solid #1c3d8c;display:flex;align-items:center;justify-content:center;background:#fff}
+
+/* Date panel */
+.datepanel{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:10px;display:flex;align-items:center;gap:8px;box-shadow:0 2px 8px rgba(15,23,42,.05)}
+.arrow-btn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#1c3d8c;background:#eef3fd;flex:none}
+.arrow-btn:hover{background:#dfe8fb}
+.datebox{position:relative;flex:1;text-align:center;min-width:0}
+.datebtn{width:100%;display:inline-flex;flex-direction:column;align-items:center;gap:4px;padding:4px 6px}
+.datebtn .d{display:flex;align-items:center;gap:6px;font-weight:700;font-size:16px;color:#111827}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:#1c3d8c;color:#fff}
+.datebox input[type=date]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+
+/* Message stubs */
+.stub{margin-top:14px;background:#fff;border:1px dashed #cbd5e1;border-radius:16px;padding:22px 16px;text-align:center;color:#4b5563}
+.stub b{display:block;color:#1c3d8c;font-size:16px;margin-bottom:4px}
+
+/* Cards */
+.cards{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 2px 8px rgba(15,23,42,.05);overflow:hidden}
+.card-head{padding:12px 16px;font-weight:700;border-bottom:1px solid #eef0f4;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card-head small{font-weight:600;color:#1c3d8c;background:#eef3fd;border-radius:999px;padding:2px 9px;font-size:12px}
+.pair{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:14px 16px}
+.pair+.pair{border-top:1px dashed #e5e7eb}
+.pair-num{font-weight:700;color:#111827}
+.pair-time{color:#6b7280;font-size:13.5px;margin-top:2px}
+.ptype{font-weight:700;color:#1c3d8c;font-size:14px}
+.psub{font-weight:600;margin-top:2px}
+.pteacher{color:#6b7280;font-size:13.5px;margin-top:2px}
+.prow{display:flex;align-items:flex-start;gap:6px;margin-top:6px;font-size:14px;flex-wrap:wrap}
+.prow svg{flex:none;margin-top:2px}
+.room-old{color:#9ca3af;text-decoration:line-through}
+.room-new{color:#047857;font-weight:800;font-size:16px}
+.pill{background:#d1fae5;color:#047857;font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px}
+.grey{color:#6b7280;font-size:13.5px}
+
+/* Footer */
+.ftr{background:#29408f;color:#fff;margin-top:24px;padding:8px 0 84px}
+.ftr-in{max-width:720px;margin:0 auto;padding:0 16px}
+.acc{border-bottom:1px solid rgba(255,255,255,.18)}
+.acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:15px 0;font-weight:600;cursor:pointer;font-size:15px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary svg{transition:transform .2s}
+.acc[open] summary svg{transform:rotate(180deg)}
+.acc ul{list-style:none;padding:0 0 12px}
+.acc li{padding:5px 0;font-size:14px;color:#dbe3f5}
+.legal{padding:18px 0 10px;font-size:13.5px}
+.legal p{margin-bottom:6px}
+.legal a{color:#fff;text-decoration:underline}
+.legal .sub{color:#8fa3d6;margin-top:10px;display:flex;gap:14px;flex-wrap:wrap}
+.social{display:flex;gap:10px;margin-top:18px}
+.social a{width:40px;height:40px;background:#fff;border-radius:11px;display:flex;align-items:center;justify-content:center}
+.social svg{width:26px;height:26px}
+.totop{position:fixed;right:16px;bottom:18px;width:48px;height:48px;border-radius:50%;background:#fff;color:#1c3d8c;box-shadow:0 4px 14px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+.totop.show{opacity:1;pointer-events:auto}
+
+@media (min-width:768px){
+  .wrap{padding:24px 24px 48px}
+  h1{font-size:26px}
+  .periods{flex-direction:row}
+  .period{width:auto;flex:1}
+  .pair{grid-template-columns:120px 1fr}
+}
+@media (max-width:359px){
+  .logo-text{font-size:12px}
+  .pair{grid-template-columns:78px 1fr;padding:12px}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <button class="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+  <a class="logo" href="#" aria-label="РУТ (МИИТ)">
+    <div class="logo-badge">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <g fill="none" stroke="#1c3d8c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.1 11.5 L17.3 15.6"/>
+          <path d="M10.1 15.8 L19.2 22.1 L11 35.5"/>
+          <path d="M18.7 11.5 L37.2 24.5"/>
+          <path d="M34.3 27 L37.2 28.9"/>
+          <path d="M26.9 26.5 L37.2 34.5"/>
+          <path d="M26.9 26.5 L19.2 37.1"/>
+          <path d="M19.2 29.4 L13.9 37.1"/>
+        </g>
+      </svg>
+    </div>
+    <div class="logo-text">Российский<br>университет<br>транспорта</div>
+  </a>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs"><a href="#">Главная</a> &gt; Расписание</nav>
+  <h1>Расписание учебной группы ЭБТ-112</h1>
+
+  <div class="periods">
+    <button class="period active"><span>с 1 сентября 2026</span><b>Периодическое</b></button>
+    <button class="period"><span>с 5 января 2027</span><b>Сессия</b></button>
+  </div>
+
+  <div class="info">
+    <div>
+      <h2>1-й семестр 2026-2027</h2>
+      <p>Расписание действует с 01.09.2026 по 04.01.2027</p>
+    </div>
+    <a class="pdf" href="#" aria-label="Скачать расписание в PDF">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1c3d8c" stroke-width="1.8" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><text x="12" y="17" text-anchor="middle" font-size="5.5" font-weight="700" fill="#1c3d8c" stroke="none" font-family="Arial">PDF</text></svg>
+    </a>
+  </div>
+
+  <div class="datepanel">
+    <button class="arrow-btn" id="prev" aria-label="Предыдущий день">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="datebox">
+      <button class="datebtn" id="dateBtn" type="button">
+        <span class="d" id="dateLabel">—</span>
+        <span class="badge" id="weekBadge">—</span>
+      </button>
+      <input type="date" id="datePicker" aria-label="Выбрать дату" min="2026-09-01" max="2027-01-04">
+    </div>
+    <button class="arrow-btn" id="next" aria-label="Следующий день">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <div id="content"></div>
+</main>
+
+<footer class="ftr">
+  <div class="ftr-in">
+    <details class="acc"><summary>Университет <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><ul><li>Сведения об университете</li><li>Структура</li><li>Руководство</li></ul></details>
+    <details class="acc"><summary>Поступление <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><ul><li>Абитуриентам</li><li>Направления подготовки</li></ul></details>
+    <details class="acc"><summary>Обучение <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><ul><li>Расписание</li><li>Учебный процесс</li></ul></details>
+    <details class="acc"><summary>Наука <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><ul><li>Научная деятельность</li></ul></details>
+    <details class="acc"><summary>Информационные ресурсы <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><ul><li>Библиотека</li><li>Электронная информационно-образовательная среда</li></ul></details>
+
+    <div class="legal">
+      <p>© 2026 "Российский университет транспорта".</p>
+      <p><a href="#">Сведения об образовательной организации</a></p>
+      <div class="sub"><span>Учредитель: Министерство транспорта Российской Федерации</span><span>Версия для слабовидящих</span></div>
+    </div>
+
+    <div class="social">
+      <a href="#" aria-label="VK">
+        <svg viewBox="0 0 48 48"><text x="24" y="33" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="900" fill="#29408f" textLength="28" lengthAdjust="spacingAndGlyphs">VK</text></svg>
+      </a>
+      <a href="#" aria-label="R">
+        <svg viewBox="0 0 48 48"><text x="20" y="36" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="900" fill="#29408f">R</text><circle cx="37" cy="12" r="3.3" fill="#29408f"/></svg>
+      </a>
+      <a href="#" aria-label="Telegram">
+        <svg viewBox="0 0 24 24" fill="#29408f"><path d="M3 11.2 20.5 4.4c.8-.3 1.5.2 1.4 1L19 19.2c-.1.7-.8 1-1.4.6L12.6 16l-2.4 2.3c-.3.3-.8.1-.8-.3v-3.6l7.4-6.7c.3-.3-.1-.4-.4-.2L7 13.6 3.2 12.5c-.7-.2-.7-.9-.2-1.3z"/></svg>
+      </a>
+      <a href="#" aria-label="Sparkle">
+        <svg viewBox="0 0 24 24" fill="#29408f"><path d="M12 2C12.8 8.5 15.5 11.2 22 12 15.5 12.8 12.8 15.5 12 22 11.2 15.5 8.5 12.8 2 12 8.5 11.2 11.2 8.5 12 2Z"/></svg>
+      </a>
+      <a href="#" aria-label="Чат">
+        <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3z" fill="none" stroke="#29408f" stroke-width="2.2" stroke-linejoin="round"/><text x="12" y="15.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="900" fill="#29408f">Q</text></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="Наверх">↑</button>
+
+<script>
+/* ===== scheduleData ===== */
+const scheduleData = {
+  periodStart: '2026-09-01',
+  periodEnd: '2027-01-04',
+  // ключи — JS getDay(): 1 пн … 5 пт
+  days: {
+    1: [
+      { id:'mon-2-1', pair:2, time:'10:05–11:25', type:'Практическое занятие', subject:'Иностранный язык', teacher:'Грубин И.В.', room:'4522', sub:'п/гр.1', weeks:[1,2] },
+      { id:'mon-2-2', pair:2, time:'10:05–11:25', type:'Практическое занятие', subject:'Иностранный язык', teacher:'Полюдова Е.Н.', room:'4521', sub:'п/гр.2', weeks:[1,2] },
+      { id:'mon-3', pair:3, time:'11:40–13:00', type:'Практическое занятие', subject:'История России', teacher:'Семченков А.С.', room:'3205', weeks:[1,2] }
+    ],
+    2: [
+      { id:'tue-1', pair:1, time:'08:30–09:50', type:'Лекция', subject:'Основы российской государственности', teacher:'Чернов В.В.', room:'3506', stream:'об.с ЭБР-111, ЭБР-112, ЭБТ-111, ЭБТ-112, ЭГП-111, ЭГС-111', weeks:[1] },
+      { id:'tue-2-a', pair:2, time:'10:05–11:25', type:'Лекция', subject:'Философия и основы критического мышления', teacher:'Пархоменко Р.Н.', room:'3506', stream:'общий поток', weeks:[1] },
+      { id:'tue-2-b', pair:2, time:'10:05–11:25', type:'Лекция', subject:'Информационные технологии и сервисы в прикладных коммуникациях', teacher:'Алексеенко М.Я.', room:'3303', stream:'об.с ЭБР-111, ЭБР-112, ЭБТ-111, ЭБТ-112, ЭЛМ-111', weeks:[2] },
+      { id:'tue-3', pair:3, time:'11:40–13:00', type:'Практическое занятие', subject:'Теория управления', teacher:'Постылякова Ю.В.', room:'3314', weeks:[1,2] }
+    ],
+    3: [
+      { id:'wed-1', pair:1, time:'08:30–09:50', type:'Лекция', subject:'Теория управления', teacher:'Постылякова Ю.В.', room:'3412', stream:'об.с ЭБТ-111, ЭБТ-112, ЭГП-111, ЭГС-111', weeks:[1,2] },
+      { id:'wed-2', pair:2, time:'10:05–11:25', type:'Практическое занятие', subject:'Проектная деятельность', teacher:'Чунихина И.А.', room:'3511', weeks:[1,2] },
+      { id:'wed-3', pair:3, time:'11:40–13:00', type:'Практическое занятие', subject:'Философия и основы критического мышления', teacher:'Пархоменко Р.Н.', room:'3308', weeks:[1,2] }
+    ],
+    4: [
+      { id:'thu-2', pair:2, time:'10:05–11:25', type:'Лекция', subject:'История России', teacher:'Семченков А.С.', room:'3303', stream:'общий поток', weeks:[1,2] },
+      { id:'thu-3', pair:3, time:'11:40–13:00', type:'Лекция', subject:'География туризма и страноведение', teacher:'Мантрова А.В.', room:'3205', stream:'об.с ЭБТ-111, ЭБТ-112', weeks:[1,2] },
+      { id:'thu-4', pair:4, time:'13:45–15:05', type:'Практическое занятие', subject:'География туризма и страноведение', teacher:'Мантрова А.В.', room:'3605', weeks:[1,2] },
+      { id:'thu-5', pair:5, time:'15:20–16:40', type:'Практическое занятие', subject:'Основы российской государственности', teacher:'Бадиков С.С.', room:'3307', weeks:[1] }
+    ],
+    5: [
+      { id:'fri-1', pair:1, time:'08:30–09:50', type:'Практическое занятие', subject:'Общий курс транспорта', teacher:'Соколов М.Ю.', room:'3314', weeks:[1,2] },
+      { id:'fri-2', pair:2, time:'10:05–11:25', type:'Лекция', subject:'Общий курс транспорта', teacher:'Калинин К.А.', room:'3303', stream:'общий поток', weeks:[1,2] },
+      { id:'fri-3', pair:3, time:'11:40–13:00', type:'Практическое занятие', subject:'Информационные технологии и сервисы в прикладных коммуникациях', teacher:'Бобунов А.Ф.', room:'3302', weeks:[1,2] },
+      { id:'fri-5', pair:5, time:'15:20–16:40', type:'Практическое занятие', subject:'Физическая культура и спорт', teacher:'Карпинский А.А.', room:'Общежитие №5 (ул. Космонавтов д. 11)', weeks:[1,2] }
+    ]
+  }
+};
+
+/* ===== даты (UTC-полночь, без сдвига часового пояса) ===== */
+const DAY_MS = 864e5;
+const WEEK_ORIGIN = Date.UTC(2026, 7, 31); // понедельник недели, содержащей 01.09.2026
+const MONTHS_GEN = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const WEEKDAYS = ['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
+
+function parseKey(s){ return new Date(s + 'T00:00:00Z'); }
+function toKey(d){ return d.toISOString().slice(0,10); }
+function todayKey(){ const n = new Date(); return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0'); }
+function inRange(key){ return key >= scheduleData.periodStart && key <= scheduleData.periodEnd; }
+
+/* Номер недели: 1 (I) или 2 (II), от понедельника недели 01.09.2026 */
+function getWeekNumber(date){
+  const dow = (date.getUTCDay() + 6) % 7;
+  const monday = date.getTime() - dow * DAY_MS;
+  const weeks = Math.round((monday - WEEK_ORIGIN) / (7 * DAY_MS));
+  return weeks % 2 === 0 ? 1 : 2;
+}
+
+/* ===== детерминированный random: seed = 'YYYY-MM-DD|pairId' ===== */
+function cyrb53(str, seed = 0){
+  let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+  for (let i = 0, ch; i < str.length; i++){
+    ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h2 >>> 0) * 4294967296 + (h1 >>> 0);
+}
+function mulberry32(a){
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+const ROOM_POOL = ['3205','3302','3303','3307','3308','3314','3412','3506','3511','3605','4521','4522'];
+const CHANGE_PROB = 0.275;
+
+/* Возвращает аудиторию на дату с учётом возможной замены (одна и та же для одной даты и пары) */
+function getRoomChange(dateStr, pairId, originalRoom){
+  const unchanged = { room: originalRoom, changed: false, oldRoom: null };
+  if (!/^\d{4}$/.test(originalRoom)) return unchanged; // общежитие и т.п. не меняем
+  const rnd = mulberry32(cyrb53(dateStr + '|' + pairId));
+  if (rnd() >= CHANGE_PROB) return unchanged;
+  const pool = ROOM_POOL.filter(r => r !== originalRoom);
+  const newRoom = pool[Math.floor(rnd() * pool.length)];
+  return { room: newRoom, changed: true, oldRoom: originalRoom };
+}
+
+/* ===== состояние и отрисовка ===== */
+const state = { key: todayKey() };
+const $ = id => document.getElementById(id);
+
+const ICON_PIN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.2" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+const ICON_GROUP = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.6c2.6.1 5 2 5 4.9"/></svg>';
+const ICON_CAL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1c3d8c" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+
+function ordinal(n){ return n + ' пара'; }
+
+function renderPair(p, dateKey){
+  const ch = getRoomChange(dateKey, p.id, p.room);
+  const roomHtml = ch.changed
+    ? `<span class="room-old"><s>${ch.oldRoom}</s></span> <span class="grey">→</span> <span class="room-new">${ch.room}</span> <span class="pill">Изменено</span>`
+    : `<span class="room-new" style="color:#111827">${p.room}</span>`;
+  return `
+    <div class="pair">
+      <div>
+        <div class="pair-num">${ordinal(p.pair)}</div>
+        <div class="pair-time">${p.time}</div>
+      </div>
+      <div>
+        <div class="ptype">${p.type}</div>
+        <div class="psub">${p.subject}</div>
+        <div class="pteacher">${p.teacher}</div>
+        <div class="prow">${ICON_PIN}<span class="grey" style="color:#374151">Аудитория:</span> ${roomHtml}</div>
+        ${p.sub || p.stream ? `<div class="prow">${ICON_GROUP}<span class="grey">${[p.sub, p.stream].filter(Boolean).join(' · ')}</span></div>` : ''}
+      </div>
+    </div>`;
+}
+
+function render(){
+  const key = state.key;
+  const d = parseKey(key);
+  const dow = d.getUTCDay();
+  const week = getWeekNumber(d);
+  $('dateLabel').innerHTML = `${ICON_CAL} ${WEEKDAYS[dow]}, ${d.getUTCDate()} ${MONTHS_GEN[d.getUTCMonth()]}`;
+  $('weekBadge').textContent = (week === 1 ? 'I' : 'II') + ' неделя';
+  $('datePicker').value = key;
+
+  let html = '';
+  if (!inRange(key)) {
+    html = `<div class="stub"><b>Расписание не задано</b>Выбранная дата вне периода 01.09.2026 – 04.01.2027.</div>`;
+  } else if (dow === 0 || dow === 6) {
+    html = `<div class="stub"><b>Выходной день</b>Занятий нет.</div>`;
+  } else {
+    const lessons = (scheduleData.days[dow] || []).filter(p => p.weeks.includes(week));
+    const title = `${WEEKDAYS[dow]}, ${d.getUTCDate()} ${MONTHS_GEN[d.getUTCMonth()]}`;
+    const body = lessons.length
+      ? lessons.map(p => renderPair(p, key)).join('')
+      : `<div class="pair"><div class="grey">Занятий нет</div></div>`;
+    html = `<section class="card">
+      <div class="card-head">${title}<small>${week === 1 ? 'I' : 'II'} неделя</small></div>
+      ${body}
+    </section>`;
+  }
+  $('content').innerHTML = `<div class="cards">${html}</div>`;
+}
+
+function shift(days){
+  const d = parseKey(state.key);
+  d.setUTCDate(d.getUTCDate() + days);
+  state.key = toKey(d);
+  render();
+}
+
+$('prev').addEventListener('click', () => shift(-1));
+$('next').addEventListener('click', () => shift(1));
+$('datePicker').addEventListener('change', e => {
+  if (e.target.value) { state.key = e.target.value; render(); }
+});
+
+/* Наверх */
+const toTop = $('toTop');
+window.addEventListener('scroll', () => toTop.classList.toggle('show', window.scrollY > 300));
+toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+render();
+</script>
+</body>
+</html>
